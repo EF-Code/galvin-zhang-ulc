@@ -56,3 +56,5 @@ SimpleGraphs, Normalized: actual finite graph subset counts and the
 binomial-normalized conjecture statements.
 
 Manuscript: [LaTeX source](paper/galvin-zhang-ulc.tex). The named human author directed the project; ChatGPT (Dot) discovered the mathematical argument and prepared the formalization and draft. No claim of independent human mathematical discovery or review is made.
+
+[Read the PDF manuscript](paper/galvin-zhang-ulc.pdf) · [Download the complete Lean source archive](galvin-zhang-lean-source.zip).
