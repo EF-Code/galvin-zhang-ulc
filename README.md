@@ -58,3 +58,7 @@ binomial-normalized conjecture statements.
 Manuscript: [LaTeX source](paper/galvin-zhang-ulc.tex). The named human author directed the project; ChatGPT (Dot) discovered the mathematical argument and prepared the formalization and draft. No claim of independent human mathematical discovery or review is made.
 
 [Read the PDF manuscript](paper/galvin-zhang-ulc.pdf) · [Download the complete Lean source archive](galvin-zhang-lean-source.zip).
+
+## Preprint and citation
+
+Emmanuel Francis, *Ultra-Log-Concavity of Domination Polynomials of Powers of Paths and Cycles*, Diderot OA:7985133c, v1 (26 December 2026), [preprint](https://projectdiderot.com/papers/7985133c-dc0a-46f5-93c7-dead34601020). The manuscript is licensed CC BY 4.0; AI provenance and review status are explicitly disclosed. The preprint is not peer reviewed.
