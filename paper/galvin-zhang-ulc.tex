@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\bb}{\mathrm{B}}
+\title{Ultra-Log-Concavity of Domination Polynomials\\of Powers of Paths and Cycles}
+\author{Emmanuel Francis}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Galvin and Zhang conjectured that the domination sequences of all powers of paths and cycles are ultra log-concave. We give a gap-composition proof of that statement. The proof interprets consecutive ratios of normalized domination counts as successful vertex-deletion probabilities. A likelihood-ratio argument for bounded compositions, together with a simple injection comparing endpoint and interior deletions, establishes the required monotonicity. The path argument also applies when the two endpoint gap capacities are unequal and no larger than the common interior capacity. Both graph-level theorems are formally verified in Lean 4.19.0. This research artifact has not been independently reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+For a graph \(G\) with \(n\) vertices, let \(d_i(G)\) be the number of dominating sets of cardinality \(i\). A sequence is ultra log-concave relative to \(n\) if the sequence \(d_i(G)/\binom{n}{i}\) is log-concave on its interval of support. Galvin and Zhang \cite{GZ} established unimodality for all powers of paths and cycles and asked whether their domination sequences satisfy the stronger property of ultra log-concavity (Conjecture~1.8 of the preprint).
+
+\begin{theorem}
+For all \(n\geq 0\) and integers \(\ell\geq 1\), the domination sequences of the \(\ell\)-th powers of the \(n\)-vertex path and cycle are ultra log-concave relative to \(n\).
+\end{theorem}
+
+The proof below does not require a finite computational verification. We give it in terms of successful deletions from uniformly sampled dominating sets.
+
+\section{Deletion probabilities and bounded compositions}
+
+Let \(G\) be nonempty. On each rank \(i\) with \(d_i(G)>0\), choose a dominating \(i\)-set uniformly and then one of its vertices uniformly. Write \(q_i\) for the probability that deleting this vertex leaves a dominating set. Double counting extensions of dominating \((i-1)\)-sets gives
+\begin{equation}\label{eq:ratio}
+ q_i=\frac{(n-i+1)d_{i-1}(G)}{i d_i(G)}
+ =\frac{d_{i-1}(G)/\binom{n}{i-1}}{d_i(G)/\binom{n}{i}}.
+\end{equation}
+The positive ranks form an interval. Ultra log-concavity is therefore equivalent to \(q_i\) being nondecreasing on that interval; the first positive rank has \(q_i=0\).
+
+Let \(\bb_b(z)=1+z+\cdots+z^b\) for an integer \(b\geq0\). Products of these polynomials have log-concave coefficients with interval support, by ordinary log-concavity under convolution.
+
+\begin{lemma}[Bounded-composition comparison]\label{lem:composition}
+Consider uniform bounded integer compositions of a total \(r\), with two designated coordinates of fixed capacities, other fixed-capacity coordinates, and exchangeable coordinates of capacity \(d\). Remove one of the undesignated capacity-\(d\) coordinates and increase the total to \(r+1\). Provided both composition spaces are nonempty, the sum of the designated pair is stochastically nondecreasing.
+\end{lemma}
+\begin{proof}
+Let \(Q(z)\) be the product of the two designated coordinate polynomials, and \(K(z)\) the product of the other-coordinate polynomials after the removal. The old and new unnormalized masses for pair sum \(s\) are, respectively,
+\[
+ a_s=Q_s(K\bb_d)_{r-s},\qquad
+ b_s=Q_sK_{r+1-s}.
+\]
+Here subscripts denote coefficients, with zero outside the support. The product \(K\) is log-concave on an interval \([0,D]\). On the common positive support put \(x=r-s\). The reciprocal of the unnormalized likelihood ratio is
+\[
+ \frac{(K\bb_d)_x}{K_{x+1}}
+ =\sum_{j=0}^{d}\frac{K_{x-j}}{K_{x+1}}.
+\]
+Each summand is nondecreasing in \(x\) where \(K_{x+1}>0\): it begins at zero if its numerator is outside the support and thereafter is a product of successive reciprocal forward coefficient ratios, each nondecreasing by log-concavity. Thus \(b_s/a_s\) is nondecreasing in \(s\). The old and new support intervals are the intersections of the support of \(Q\) with \([r-D-d,r]\) and \([r+1-D,r+1]\), respectively. Their endpoints move weakly right. After normalization the difference between the new and old masses consequently has at most one sign change, from nonpositive to nonnegative. This gives the stated stochastic comparison.
+\end{proof}
+
+\section{Powers of cycles}
+
+Put \(d=2\ell\). For \(i\geq1\) selected vertices in cyclic order, let \(g_1,\ldots,g_i\) be the numbers of unselected vertices in consecutive gaps. The set dominates precisely when each gap is at most \(d\), and their sum is \(n-i\).
+
+A uniform dominating \(i\)-set with a uniformly marked selected vertex gives a uniform ordered composition of \(n-i\) into \(i\) coordinates of capacity \(d\). Indeed, the ordered gap vector and the position of the marked vertex determine the marked set bijectively. There are \(n\) possible positions for each admissible vector, regardless of periodic symmetry.
+
+For \(i\geq2\), deleting the marked vertex merges its two neighboring gaps, say \(X,Y\), into a gap of length \(X+Y+1\). The result dominates exactly when \(X+Y\leq d-1\). Exchangeability of the gaps gives
+\[
+ q_i=\Pr(X+Y\leq d-1).
+\]
+For \(i\geq3\), pass from \(i\) to \(i-1\) selected vertices. In the composition model one other coordinate of capacity \(d\) is removed, and the total rises by one. Lemma~\ref{lem:composition} implies that the designated pair sum increases stochastically, hence \(q_{i-1}\leq q_i\), whenever the two ranks are feasible. At rank one the deletion probability is zero. Together with the minimum-rank boundary this proves monotonicity and, by \eqref{eq:ratio}, ultra log-concavity for cycle powers.
+
+\section{Powers of paths}
+
+We use the following slightly more general setting. A nonempty chosen subset of a linearly ordered \(n\)-element set determines two endpoint gaps with capacities \(e_L,e_R\), and internal gaps with common capacity \(d\), where \(0\leq e_L,e_R\leq d\). The actual path power corresponds to \(e_L=e_R=\ell\) and \(d=2\ell\). Each feasible chosen subset with \(i\) vertices corresponds bijectively to a bounded composition of \(n-i\) in these \(i+1\) gap coordinates.
+
+At rank \(i\geq3\) let \(a_i\) be the probability that the sum of two specified internal gaps is at most \(d-1\); internal gaps are exchangeable. Let \(b_i^L,b_i^R\) be the probabilities that the sum of the corresponding endpoint gap and an adjacent internal gap is at most \(e_L-1,e_R-1\), respectively. These are exactly the probabilities of success when deleting the corresponding kind of selected vertex. Hence
+\begin{equation}\label{eq:pathmix}
+ q_i=\left(1-\frac2i\right)a_i+\frac{b_i^L+b_i^R}{i}
+ \qquad(i\geq3),
+\end{equation}
+and, when feasible, \(q_2=(b_2^L+b_2^R)/2\).
+
+Lowering \(i\) by one removes an internal coordinate of capacity \(d\) and increases the omission total by one. Lemma~\ref{lem:composition} therefore gives \(a_{i-1}\leq a_i\) for \(i\geq4\), and \(b_{i-1}^L\leq b_i^L\), \(b_{i-1}^R\leq b_i^R\) for \(i\geq3\), whenever the indicated ranks are feasible.
+
+It remains to account for the changing proportions of endpoint and interior deletions. We prove that either endpoint success probability is at most the interior success probability at each feasible rank \(i\geq3\). Fix all gap coordinates except an endpoint \(X\) of capacity \(e\leq d\) and two distinct internal gaps \(Y,Z\) of capacity \(d\). In the event \(X+Y\leq e-1\), use the map
+\[
+ (X,Y,Z)\longmapsto
+ \begin{cases}
+ (X,Y,Z),& Z<d-e,\\
+ (Z-(d-e),\,Y,\,X+(d-e)),& Z\geq d-e.
+ \end{cases}
+\]
+Both branches preserve the sum and capacities. The image satisfies \(Y'+Z'\leq d-1\). In the first branch this follows from \(Y\leq e-1-X\) and \(Z<d-e\); in the second it follows from \(Y+X+d-e\leq d-1\). The second branch is a reversible shifted swap, and its images have \(Z'\geq d-e\), disjoint from the unchanged images. This is an injection between the two events in the uniform composition space. Therefore \(b_i^L,b_i^R\leq a_i\). It includes the case \(e=0\), where the source is empty.
+
+Write \(b_i=(b_i^L+b_i^R)/2\). For \(i\geq4\), \eqref{eq:pathmix} and the monotonicity inequalities give
+\[
+ q_{i-1}\leq\left(1-\frac2{i-1}\right)a_i+\frac2{i-1}b_i
+ \leq\left(1-\frac2i\right)a_i+\frac2i b_i=q_i,
+\]
+since \(b_i\leq a_i\). At the transition from three to two selected vertices the same comparison is \(q_2=b_2\leq b_3\leq q_3\). The single-selected-vertex deletion fails, and the minimum-rank boundary again has deletion probability zero. Thus \(q_i\) is nondecreasing. This proves the path-power theorem by \eqref{eq:ratio}, and establishes the unequal-endpoint extension as well.
+
+The empty graph cases have unique dominating set of size zero; the remaining small graph conventions are immediate. This completes the proof.
+
+\section*{Verification and scope}
+Independent exact coefficient checks on path and cycle powers and direct subset enumeration of small graphs agree with the proof. The accompanying code includes the reproducible bounded-composition test. The proof addresses the specific power-of-paths-and-cycles conjecture; it does not assert ultra log-concavity or unimodality for arbitrary trees. The full proof has been formalized in Lean 4.19.0 against mathlib commit \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}. The declarations \texttt{PathCycleULC.galvin\_zhang\_path} and \texttt{PathCycleULC.galvin\_zhang\_cycle} use actual finite simple graphs and dominating-set counts, including the graph-to-gap bijections, and express the binomial-normalized inequalities. A clean rebuild succeeded. Lean reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} as axioms; there are no unproved assumptions. The accompanying source archive contains the formal development and build receipt. This is an AI-assisted research artifact, not an independently reviewed publication, and no claim of priority over other work is made. Emmanuel Francis directed the research project and is the named human submitter. OpenAI ChatGPT (Dot) performed the proof discovery, technical derivations, exact audits, manuscript drafting and Lean formalization; the human author has not independently reviewed the proof.
+
+\begin{thebibliography}{9}
+\bibitem{GZ} D. Galvin and Y. Zhang, \emph{The domination polynomial of powers of paths and cycles}, arXiv:2408.12731 (2024), \url{https://arxiv.org/abs/2408.12731}.
+\end{thebibliography}
+\end{document}

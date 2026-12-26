@@ -1,0 +1,47 @@
+CHECKING Core
+../clean/PathCycleULC/Core.lean:124:10: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this: ring_nf
+Try this: ring_nf
+'PathCycleULC.tp2_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.coeff_tp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.bounded_pair_lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKING Endpoint
+'PathCycleULC.endpoint_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKING Gap
+../clean/PathCycleULC/Gap.lean:77:24: warning: unused variable `p`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+../clean/PathCycleULC/Gap.lean:128:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../clean/PathCycleULC/Gap.lean:131:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CHECKING Moment
+CHECKING WeightedEndpoint
+CHECKING Cycle
+CHECKING Path
+CHECKING Sequence
+../clean/PathCycleULC/Sequence.lean:46:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CHECKING Composition
+CHECKING Word
+CHECKING GraphPath
+CHECKING PathCount
+'PathCycleULC.path_power_domination_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKING GraphCycle
+CHECKING CycleCount
+CHECKING Rotation
+CHECKING MarkedCycle
+'PathCycleULC.cycle_power_domination_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKING SimpleGraphs
+'PathCycleULC.path_power_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.cycle_power_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKING Normalized
+'PathCycleULC.galvin_zhang_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.galvin_zhang_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.galvin_zhang_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.galvin_zhang_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CLEAN_BUILD_EXIT_0

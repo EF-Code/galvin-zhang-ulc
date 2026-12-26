@@ -1,0 +1,8 @@
+'PathCycleULC.success_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.success_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.sumMoments_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.endpoint_success_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.cycle_gap_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.path_gap_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.path_seq_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCycleULC.cycle_seq_ulc' depends on axioms: [propext, Classical.choice, Quot.sound]
