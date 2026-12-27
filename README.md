@@ -61,4 +61,4 @@ Manuscript: [LaTeX source](paper/galvin-zhang-ulc.tex). The named human author d
 
 ## Preprint and citation
 
-Emmanuel Francis, *Ultra-Log-Concavity of Domination Polynomials of Powers of Paths and Cycles*, Diderot OA:7985133c, v1 (26 December 2026), [preprint](https://projectdiderot.com/papers/7985133c-dc0a-46f5-93c7-dead34601020). The manuscript is licensed CC BY 4.0; AI provenance and review status are explicitly disclosed. The preprint is not peer reviewed.
+Emmanuel Francis, *Ultra-Log-Concavity of Domination Polynomials of Powers of Paths and Cycles*, Diderot OA:7985133c, v1 (26 December 2026), [preprint](https://projectdiderot.com/papers/7985133c-dc0a-46f5-93c7-dead34601020). The manuscript is licensed CC BY 4.0; AI provenance and review status are explicitly disclosed. The preprint is not peer reviewed. The repository manuscript includes a later infrastructure acknowledgment; the archived Diderot v1 deposit is unchanged.
